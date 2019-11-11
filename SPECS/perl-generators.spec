@@ -1,11 +1,12 @@
 Name:           perl-generators
 Version:        1.10
-Release:        7%{?dist}
+Release:        10%{?dist}
 Summary:        RPM Perl dependencies generators
 Group:          Development/Libraries
 License:        GPL+
 URL:            http://jplesnik.fedorapeople.org/generators
 Source0:        %{url}/generators-%{version}.tar.gz
+Patch0:         generators-1.10-remove-perl-provides-from-requires.patch
 BuildArch:      noarch
 BuildRequires:  coreutils
 BuildRequires:  findutils
@@ -42,6 +43,7 @@ getting provides and requires from Perl binaries and modules.
 
 %prep
 %setup -q -n generators-%{version}
+%patch0 -p1
 
 %build
 perl Makefile.PL INSTALLDIRS=vendor INSTALLVENDORSCRIPT=%{_rpmconfigdir}
@@ -64,6 +66,15 @@ make test
 %{_rpmconfigdir}/fileattrs/perl*.attr
 
 %changelog
+* Wed May 29 2019 Jitka Plesnikova <jplesnik@redhat.com> - 1.10-10
+- Update filter for removing perl dependencies (bug#1690773)
+
+* Fri Mar 29 2019 Jitka Plesnikova <jplesnik@redhat.com> - 1.10-9
+- Rebuild with enable hardening (bug #1636329)
+
+* Wed Mar 20 2019 Jitka Plesnikova <jplesnik@redhat.com> - 1.10-8
+- Remove perl dependencies that are provided in the same file (bug#1690773)
+
 * Fri Feb 09 2018 Fedora Release Engineering <releng@fedoraproject.org> - 1.10-7
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
